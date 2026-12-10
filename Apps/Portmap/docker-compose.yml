@@ -20,7 +20,7 @@ services:
             en_US: Put your portmap.io OpenVPN profile (.ovpn) in this folder.
 
 x-casaos:
-  id: com.carpathians.portmap
+  id: carpathians.portmap
   main: portmap
   icon: https://cdn.jsdelivr.net/gh/carpathians/store@main/Apps/Portmap/icon.svg
   title:
