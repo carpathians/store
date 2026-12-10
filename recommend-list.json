@@ -3,12 +3,9 @@
     "appid": "llm-proxy"
   },
   {
-    "appid": "strata"
-  },
-  {
     "appid": "miner-spliter"
   },
   {
-    "appid": "mrr-autorent"
+    "appid": "portmap"
   }
 ]

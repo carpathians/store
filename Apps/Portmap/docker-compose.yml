@@ -1,0 +1,62 @@
+name: portmap
+services:
+  portmap:
+    image: ghcr.io/carpathians/portmap-openvpn:0.1.0
+    container_name: portmap
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    x-casaos:
+      volumes:
+        - container: /data
+          description:
+            en_US: Put your portmap.io OpenVPN profile (.ovpn) in this folder.
+
+x-casaos:
+  id: com.carpathians.portmap
+  main: portmap
+  icon: https://cdn.jsdelivr.net/gh/carpathians/store@main/Apps/Portmap/icon.svg
+  title:
+    en_US: Portmap
+  tagline:
+    en_US: OpenVPN client for a portmap.io tunnel
+  description:
+    en_US: |
+      Connects this machine to portmap.io with OpenVPN so a public port can
+      reach a service already listening on the host.
+
+      Host networking is required. After install, put your .ovpn file in the
+      app data folder and restart. Then create the port mapping on portmap.io.
+      The profile is not included.
+  author: Carpathians
+  developer: Carpathians
+  category: Networking
+  architectures:
+    - amd64
+    - arm64
+  version: "0.1.0"
+  update_at: "2026-12-10"
+  release_notes:
+    en_US: |
+      0.1.0 — OpenVPN client for portmap.io.
+
+      Add your own profile after install. No web UI.
+  tips:
+    before_install:
+      en_US: |
+        Create an OpenVPN profile on portmap.io first.
+
+        After install, put that .ovpn file in the app data folder and restart.
+        The tunnel uses the host network, so mappings can reach ports on this machine.
+        /dev/net/tun must exist on the host.
+  website: https://portmap.io
+  repo: https://github.com/carpathians/portmap-openvpn
+  support: https://github.com/carpathians/store/issues
+  docs: https://github.com/carpathians/portmap-openvpn

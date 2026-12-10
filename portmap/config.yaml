@@ -1,0 +1,22 @@
+name: "Portmap"
+version: "0.1.0"
+slug: "portmap"
+description: "OpenVPN client for a portmap.io tunnel. Paste your profile on the Configuration tab."
+url: "https://github.com/carpathians/store"
+image: "ghcr.io/carpathians/portmap-openvpn"
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+init: false
+host_network: true
+privileged:
+  - NET_ADMIN
+devices:
+  - /dev/net/tun
+options:
+  ovpn: ""
+schema: false
+panel_icon: "mdi:vpn"
+panel_title: "Portmap"
