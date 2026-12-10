@@ -55,7 +55,7 @@ services:
             en_US: Models, settings, and logs
 
 x-casaos:
-  id: com.carpathians.llm-proxy
+  id: carpathians.llm-proxy
   main: llm-proxy
   index: /
   port_map: "8788"
