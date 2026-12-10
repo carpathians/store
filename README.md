@@ -34,7 +34,7 @@ https://github.com/carpathians/store
 
 Install **SplitMiner**, then set **Maximum virtual miners** on the add-on Configuration tab (1–16). The dashboard is `http://<home-assistant-ip>:3002`. Point ASICs at `stratum+tcp://<home-assistant-ip>:3333`.
 
-Install **Portmap**, open its Configuration tab, and paste your portmap.io OpenVPN profile under `ovpn: |`. The profile is not included.
+Install **Portmap**, open its Configuration tab, set `ports` (default `"3333"`), and paste your portmap.io OpenVPN profile under `ovpn: |`. The profile is not included.
 
 ## Apps
 
