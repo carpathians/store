@@ -11,8 +11,9 @@ OpenVPN client for a portmap.io tunnel. The add-on does not include a profile.
 
 ```yaml
 ovpn: |
+ports: "3333"
 ```
 
-Put the profile text on the following lines. Home Assistant keeps it on this machine. The add-on does not print it.
+Put the profile text on the lines under `ovpn`. `ports` is the only port the tunnel may reach on this machine. Add more as `3333,8755`. Home Assistant keeps the profile on this machine. The add-on does not print it.
 
 The tunnel uses the host network, so a portmap.io mapping can reach a service already listening on this machine. The host needs `/dev/net/tun`.

@@ -1,5 +1,5 @@
 name: "Portmap"
-version: "0.1.0"
+version: "0.1.1"
 slug: "portmap"
 description: "OpenVPN client for a portmap.io tunnel. Paste your profile on the Configuration tab."
 url: "https://github.com/carpathians/store"
@@ -17,6 +17,7 @@ devices:
   - /dev/net/tun
 options:
   ovpn: ""
+  ports: "3333"
 schema: false
 panel_icon: "mdi:vpn"
 panel_title: "Portmap"

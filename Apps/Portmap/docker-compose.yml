@@ -1,10 +1,12 @@
 name: portmap
 services:
   portmap:
-    image: ghcr.io/carpathians/portmap-openvpn:0.1.0
+    image: ghcr.io/carpathians/portmap-openvpn:0.1.1
     container_name: portmap
     restart: unless-stopped
     network_mode: host
+    environment:
+      PORTS: "3333"
     cap_add:
       - NET_ADMIN
     devices:
@@ -14,6 +16,10 @@ services:
         source: /DATA/AppData/$AppID/data
         target: /data
     x-casaos:
+      envs:
+        - container: PORTS
+          description:
+            en_US: Ports reachable through the tunnel, comma-separated. Other ports on this machine stay closed on the tunnel. Default is 3333.
       volumes:
         - container: /data
           description:
@@ -34,27 +40,29 @@ x-casaos:
 
       Host networking is required. After install, put your .ovpn file in the
       app data folder and restart. Then create the port mapping on portmap.io.
-      The profile is not included.
+      Only the ports in PORTS can be reached through the tunnel. The default
+      is 3333. The profile is not included.
   author: Carpathians
   developer: Carpathians
   category: Networking
   architectures:
     - amd64
     - arm64
-  version: "0.1.0"
+  version: "0.1.1"
   update_at: "2026-12-10"
   release_notes:
     en_US: |
-      0.1.0 — OpenVPN client for portmap.io.
+      0.1.1 — Allow only the ports listed in PORTS through the tunnel.
 
-      Add your own profile after install. No web UI.
+      Default is 3333. Other interfaces on the machine are unchanged.
   tips:
     before_install:
       en_US: |
         Create an OpenVPN profile on portmap.io first.
 
         After install, put that .ovpn file in the app data folder and restart.
-        The tunnel uses the host network, so mappings can reach ports on this machine.
+        The tunnel uses the host network. PORTS defaults to 3333. Add another
+        port, comma-separated, only if that service should be reachable.
         /dev/net/tun must exist on the host.
   website: https://portmap.io
   repo: https://github.com/carpathians/portmap-openvpn
