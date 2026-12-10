@@ -136,7 +136,7 @@ services:
             en_US: SplitMiner config and state
 
 x-casaos:
-  id: com.carpathians.miner-spliter
+  id: carpathians.miner-spliter
   main: miner-spliter
   index: /
   port_map: "8755"
