@@ -41,7 +41,7 @@ Install **Portmap**, open its Configuration tab, set `ports` (default `"3333"`),
 | App | Folder | Image | UI port |
 | --- | --- | --- | --- |
 | LLM Proxy | `Apps/LLM-Proxy` | `ghcr.io/carpathians/llm-proxy:0.9.30` | 8788 |
-| SplitMiner | `Apps/SplitMiner` | `ghcr.io/carpathians/miner-spliter:1.4.10` | 8755 |
+| SplitMiner | `Apps/SplitMiner` | `ghcr.io/carpathians/miner-spliter:1.4.14` | 8755 |
 | Portmap | `Apps/Portmap` | `ghcr.io/carpathians/portmap-openvpn:0.1.1` | — |
 
 App identity is the reverse-domain `x-casaos.id` (`com.carpathians.*`). Persistent data lives under `/DATA/AppData/$AppID/data`.

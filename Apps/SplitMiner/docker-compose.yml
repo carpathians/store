@@ -1,7 +1,7 @@
 name: miner-spliter
 services:
   miner-spliter:
-    image: ghcr.io/carpathians/miner-spliter:1.4.10
+    image: ghcr.io/carpathians/miner-spliter:1.4.14
     container_name: miner-spliter
     init: true
     restart: unless-stopped
@@ -176,15 +176,16 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "1.4.10"
-  update_at: "2026-11-10"
+  version: "1.4.14"
+  update_at: "2026-12-11"
   release_notes:
     en_US: |
-      1.4.10
+      1.4.14
 
-      - Target / Actual / Reach % on VM cards (MRR-style)
-      - Boost mode dumps excess until Reach hits ~100%
-      - Boost badge while under target
+      - Feeders page with the hashrate flow and a chart for each ASIC
+      - History keeps farm and virtual-miner statistics; Delete all wipes them
+      - Pools above the max difficulty are mined at the cap
+      - A rented rig uses its rental-period average for reach
   screenshot_link:
     - screenshot-1.png
   thumbnail: screenshot-1.png
