@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-11T14:08:23Z",
+  "app_count": 3,
+  "base_url": "https://carpathians.github.io/store",
+  "apps": [
+    {
+      "id": "carpathians.llm-proxy",
+      "title": "LLM Proxy",
+      "tagline": "Local GGUF models, chat, and OpenAI-compatible API",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "Carpathians",
+      "developer": "Carpathians",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/carpathians.llm-proxy/assets/icon.svg",
+      "thumbnail": "/apps/carpathians.llm-proxy/assets/screenshot-1.webp",
+      "compose_url": "/apps/carpathians.llm-proxy/docker-compose.yml",
+      "meta_url": "/apps/carpathians.llm-proxy/meta.json",
+      "content_hash": "dcd35030",
+      "version": "0.9.30"
+    },
+    {
+      "id": "carpathians.miner-spliter",
+      "title": "SplitMiner",
+      "tagline": "Split one ASIC into multiple virtual miners with pool alternation",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "Carpathians",
+      "developer": "Carpathians",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/carpathians.miner-spliter/assets/icon.svg",
+      "thumbnail": "/apps/carpathians.miner-spliter/assets/screenshot-1.webp",
+      "compose_url": "/apps/carpathians.miner-spliter/docker-compose.yml",
+      "meta_url": "/apps/carpathians.miner-spliter/meta.json",
+      "content_hash": "e0c5fedd",
+      "version": "1.4.14"
+    },
+    {
+      "id": "carpathians.portmap",
+      "title": "Portmap",
+      "tagline": "OpenVPN client for a portmap.io tunnel",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "Carpathians",
+      "developer": "Carpathians",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/carpathians.portmap/assets/icon.svg",
+      "thumbnail": "",
+      "compose_url": "/apps/carpathians.portmap/docker-compose.yml",
+      "meta_url": "/apps/carpathians.portmap/meta.json",
+      "content_hash": "12003e78",
+      "version": "0.1.1"
+    }
+  ]
+}

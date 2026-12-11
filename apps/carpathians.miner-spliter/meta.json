@@ -1,0 +1,36 @@
+{
+  "tagline": "Split one ASIC into multiple virtual miners with pool alternation",
+  "description": "SplitMiner is a Stratum proxy that accepts one or more ASIC connections\nand splits them across virtual miners, each on its own pool or worker.\nEach ASIC mines its own virtual miner, at that pool's difficulty.\nHashrate above the targets goes to OVERFLOW. The dashboard shows the\nlive flow from each ASIC, plus share tracking and CG-API per virtual miner.\n\nFirst run:\n\n1. Open the app — configure virtual miners (pool URL, worker, optional target)\n2. Point your ASIC at `stratum+tcp://YOUR_HOST_IP:3333`\n3. Watch shares and hashrate on the dashboard\n\nFeatures:\n\n- Split one miner into N virtual miners\n- Optional per-VM targets in TH/s or % of total hashrate\n- Excess above targets routes to OVERFLOW when enabled\n- CG-API per VM (ports 4028–4043, up to 16 virtual miners)\n- Difficulty override for low-hashrate miners\n\nHost ports **3333** and **4028–4043** must be free. If another stratum proxy\nis already bound to 3333, the container will fail to start.\n",
+  "author": "Carpathians",
+  "developer": "Carpathians",
+  "category": "Finance",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-11",
+  "screenshot_link": [
+    "/apps/carpathians.miner-spliter/assets/screenshot-1.webp"
+  ],
+  "thumbnail": "/apps/carpathians.miner-spliter/assets/screenshot-1.webp",
+  "tips": {
+    "before_install": "Requires free host ports **3333** (Stratum) and **4028–4043** (CG-API, up to 16 virtual miners).\nThe dashboard is on port **8755**.\n\nAfter install, point the ASIC at `stratum+tcp://YOUR_HOST_IP:3333`.\n"
+  },
+  "website": "https://github.com/carpathians/store",
+  "repo": "https://github.com/carpathians/miner-spliter",
+  "support": "https://github.com/carpathians/store/issues",
+  "docs": "https://github.com/carpathians/miner-spliter",
+  "title": "SplitMiner",
+  "release_note": "1.4.14\n\n- Feeders page with the hashrate flow and a chart for each ASIC\n- History keeps farm and virtual-miner statistics; Delete all wipes them\n- Pools above the max difficulty are mined at the cap\n- A rented rig uses its rental-period average for reach\n",
+  "base_url": "https://carpathians.github.io/store",
+  "id": "carpathians.miner-spliter",
+  "version": "1.4.14",
+  "categories": [
+    "finance"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 63830336,
+    "arm64": 63477206
+  }
+}

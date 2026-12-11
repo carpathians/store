@@ -1,0 +1,24 @@
+name: portmap
+services:
+  portmap:
+    image: ghcr.io/carpathians/portmap-openvpn:0.1.1@sha256:6a958ce33a45bf5ba15eb2d852d39568abb2f888d032666525fa56d09f3a5c03
+    container_name: portmap
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PORTS: "3333"
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+x-casaos:
+  id: carpathians.portmap
+  main: portmap
+  icon: https://carpathians.github.io/store/apps/carpathians.portmap/assets/icon.svg
+  title:
+    en_US: Portmap
+  version: "0.1.1"
