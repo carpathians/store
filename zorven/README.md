@@ -1,6 +1,6 @@
 # Zorven for Home Assistant
 
-Tunnel client for [zorven.app](https://zorven.app). Runs in port-tunnel-only safe mode with an `iptables`/`ip6tables` firewall restricting access strictly to the configured localhost ports.
+Privacy-hardened tunnel client for [zorven.app](https://zorven.app). Runs on an isolated bridge network inside a stripped `chroot` + `seccomp` jail (no `/proc`, `/sys`, or shell — hiding host CPU, RAM, disk, hostname, and LAN/VPN interfaces) with an in-container `iptables`/`ip6tables` firewall restricting access strictly to the configured `ports`.
 
 ## Install
 
@@ -14,6 +14,6 @@ ports: "3333"
 token: "zrv_live_..."
 ```
 
-`ports` is the only localhost port range the tunnel client may reach on this machine. Use quotes. Several ports look like `"3333,8755"`. All other local ports and private LAN networks are blocked.
+`ports` is the only port range the tunnel client may reach on this machine. Use quotes. Several ports look like `"3333,8755"`. All other local ports and private LAN networks are blocked.
 
 After the client comes online in `panel.zorven.app`, add a **Raw TCP (reserved-port)** tunnel pointing to `tcp://localhost:3333`.

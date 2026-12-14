@@ -1,7 +1,7 @@
 name: "Zorven"
-version: "0.1.0"
+version: "0.2.0"
 slug: "zorven"
-description: "Secure tunnel client for zorven.app with a localhost PORTS firewall. Paste your client token on the Configuration tab."
+description: "Privacy-hardened tunnel client for zorven.app in an isolated bridge + chroot/seccomp jail with a strict PORTS firewall."
 url: "https://github.com/carpathians/store"
 image: "ghcr.io/carpathians/zorven-client"
 arch:
@@ -9,8 +9,8 @@ arch:
   - amd64
 startup: services
 boot: auto
-init: false
-host_network: true
+init: true
+host_network: false
 privileged:
   - NET_ADMIN
 options:

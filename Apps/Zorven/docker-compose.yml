@@ -1,10 +1,14 @@
 name: zorven
 services:
   zorven:
-    image: ghcr.io/carpathians/zorven-client:0.1.0
+    image: ghcr.io/carpathians/zorven-client:0.2.0
     container_name: zorven
+    hostname: zorven
+    init: true
     restart: unless-stopped
-    network_mode: host
+    network_mode: bridge
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       TOKEN: ""
       PORTS: "3333"
@@ -21,7 +25,7 @@ services:
             en_US: Your Zorven client token (zrv_live_...) from panel.zorven.app. Leave blank if you place the token in /data/token instead.
         - container: PORTS
           description:
-            en_US: Localhost ports the tunnel client may reach, comma-separated. All other local ports and LAN addresses are blocked. Default is 3333.
+            en_US: Local ports the tunnel client may reach, comma-separated. All other ports and LAN addresses are blocked. Default is 3333.
       volumes:
         - container: /data
           description:
@@ -34,31 +38,39 @@ x-casaos:
   title:
     en_US: Zorven
   tagline:
-    en_US: Secure tunnel client for zorven.app
+    en_US: Privacy-hardened tunnel client for zorven.app
   description:
     en_US: |
       Connects this machine to zorven.app over a single outbound TLS connection
       so a public TCP or HTTP tunnel can reach a local service without opening
-      router ports or exposing your home IP.
+      router ports, exposing your home IP, or leaking host details.
 
-      Host networking is required. Runs in port-tunnel-only safe mode (no remote
-      terminal or screen sharing) as an unprivileged user with an iptables and
-      ip6tables firewall restricting access strictly to the localhost ports
-      listed in PORTS (default 3333). No /dev/net/tun device is needed.
+      Runs on an isolated bridge network (not host networking) with its own
+      hostname ("zorven") so your NAS hostname and LAN/VPN interfaces are never
+      exposed. The zorven binary executes inside a stripped chroot + seccomp
+      jail with no /proc, /sys, or shell so host CPU, RAM, and disk metrics are
+      hidden, while an in-container iptables/ip6tables firewall restricts access
+      strictly to the ports listed in PORTS (default 3333). No /dev/net/tun
+      device is needed.
   author: Carpathians
   developer: Carpathians
   category: Networking
   architectures:
     - amd64
     - arm64
-  version: "0.1.0"
+  version: "0.2.0"
   update_at: "2026-12-14"
   release_notes:
     en_US: |
-      0.1.0 — Initial release.
+      0.2.0 — Privacy & isolation hardening.
 
-      Bundles Zorven 0.4.7 in tunnel-only safe mode with a per-UID iptables and
-      ip6tables firewall allowing only PORTS on localhost (default 3333).
+      - Switched from host networking to isolated bridge networking with
+        hostname "zorven" (hides NAS hostname and all host/LAN/VPN IPs, and
+        never modifies host iptables).
+      - Added minimal chroot + seccomp jail (no /proc, /sys, or shell) so host
+        CPU, RAM, disk usage, and shells are no longer reported to zorven.app.
+      - Built-in unprivileged local forwarder maps localhost:<PORTS> to the
+        host gateway so existing tcp://localhost:3333 tunnels keep working.
   tips:
     before_install:
       en_US: |
