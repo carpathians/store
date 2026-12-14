@@ -1,20 +1,28 @@
 name: llm-proxy
 services:
   llm-proxy:
-    image: ghcr.io/carpathians/llm-proxy:0.9.30
+    image: ghcr.io/carpathians/llm-proxy:1.0.0
     container_name: llm-proxy
     init: true
     restart: unless-stopped
-    stop_grace_period: 1m
+    shm_size: 2g
+    stop_grace_period: 2m
     ports:
       - target: 8788
         published: "8788"
         protocol: tcp
+    devices:
+      - /dev/dri:/dev/dri
     environment:
-      DATA_DIR: /data
-      HOST: "0.0.0.0"
-      PORT: "8788"
+      STRATA_HOME: /data
+      STRATA_MODELS_DIR: /data/models
+      STRATA_PORT: "8788"
+      STRATA_BIND: "0.0.0.0"
+      STRATA_REAL_ENGINE: "1"
       LLM_LLAMA_BACKEND: auto
+      LLM_LEGACY_MODE: auto
+      LLM_KV_MODE: FP16
+      LLM_FLASH_ATTN: "on"
       LLM_CUDA12_URL: https://github.com/carpathians/store/releases/download/llama-cuda12/llama-bin-linux-cuda12-x64.tar.gz
       NVIDIA_VISIBLE_DEVICES: all
       NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics
@@ -32,7 +40,7 @@ services:
               driver: nvidia
               count: -1
     healthcheck:
-      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8788/api/health', timeout=4)"]
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8788/api/health"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -41,18 +49,27 @@ services:
       envs:
         - container: LLM_LLAMA_BACKEND
           description:
-            en_US: Inference backend (auto, cpu, vulkan, cuda). auto uses CUDA when nvidia-smi works (including Maxwell / K2200).
+            en_US: Inference backend (auto, vulkan, cuda, cpu). auto tries CUDA -> Vulkan -> CPU on NVIDIA (including Maxwell / K2200) and Vulkan -> CPU on AMD/Intel.
+        - container: LLM_LEGACY_MODE
+          description:
+            en_US: Legacy GPU mode (auto, on, off). auto activates safe 4 GB VRAM / Maxwell sm_50 hybrid offload and KV step-down on Quadro K2200.
+        - container: LLM_KV_MODE
+          description:
+            en_US: Default KV cache precision (FP16, Q8_0, INT8, Q4_0). FP16 enabled by default.
+        - container: LLM_FLASH_ATTN
+          description:
+            en_US: Flash Attention (on, auto, off). Uses auto in Legacy GPU mode.
         - container: LLM_CUDA12_URL
           description:
-            en_US: Public URL for the CUDA 12 Maxwell llama-server tarball.
+            en_US: Public URL for the CUDA 12 Maxwell (50-virtual) llama-server tarball.
       ports:
         - container: "8788"
           description:
-            en_US: Web UI and OpenAI-compatible /v1 API
+            en_US: Strata Web UI and OpenAI/Anthropic-compatible /v1 API
       volumes:
         - container: /data
           description:
-            en_US: Models, settings, and logs
+            en_US: Models, cached llama.cpp binaries, Strata settings, and logs
 
 x-casaos:
   id: carpathians.llm-proxy
@@ -64,41 +81,48 @@ x-casaos:
   title:
     en_US: LLM Proxy
   tagline:
-    en_US: Local GGUF models, chat, and OpenAI-compatible API
+    en_US: Strata UI + universal Vulkan/CUDA llama.cpp & OpenAI /v1 API
   description:
     en_US: |
-      Download a GGUF model, run llama-server, and chat in the browser — or call
-      OpenAI-compatible `/v1` APIs from OpenCode, curl, and other clients.
+      Rebuilt on the Strata web app supervising llama.cpp directly — download
+      GGUF models (or auto-discover existing files in `/data/models`), tune
+      context and backend settings, chat in the browser, monitor live GPU/KV
+      telemetry, and call OpenAI/Anthropic-compatible `/v1` APIs from OpenCode,
+      Claude Code, curl, and other clients.
 
-      NVIDIA: ZimaOS GPU reservation (same as Ollama Nvidia GPU) plus
-      `nvidia-smi` inside the container. CUDA 12 with Maxwell `50-virtual`
-      (Quadro K2200). Vulkan for AMD.
+      GPU support: Universal Vulkan + FP16 enabled by default across NVIDIA,
+      AMD, and Intel GPUs. Automatic CUDA -> Vulkan -> CPU fallback on NVIDIA
+      (CUDA 12 `50-virtual` for Maxwell/Quadro K2200 through Blackwell), plus
+      automatic Legacy GPU mode for 4 GB VRAM cards.
 
-      Create an API key in the app settings, then point clients at
-      `http://YOUR_HOST_IP:8788/v1`.
+      Point clients at `http://YOUR_HOST_IP:8788/v1`.
   author: Carpathians
   developer: Carpathians
   category: AI
   architectures:
     - amd64
     - arm64
-  version: "0.9.30"
-  update_at: "2026-08-19"
+  version: "1.0.0"
+  update_at: "2026-12-14"
   release_notes:
     en_US: |
-      0.9.30 — plan GPU layers and min context; fix webfetch
+      1.0.0 — Rebuilt on Strata v0.2.31 + universal Vulkan/CUDA FP16 + Legacy K2200 mode
 
-      Explicit -ngl from VRAM (no llama.cpp --fit). Min context
-      offloads layers. Webfetch accepts any HTTP 200.
+      - Full Strata web UI (Chat, Models, Tuning, Monitor, Serving) supervising llama-server.
+      - Universal Vulkan + FP16 KV cache & Flash Attention enabled by default.
+      - Automatic CUDA -> Vulkan -> CPU fallback with vendor Vulkan ICD isolation.
+      - Automatic Legacy GPU mode for 4 GB / Maxwell sm_50 cards (Quadro K2200).
+      - Auto-discovers all existing GGUF models in /data/models and preserves full /v1 tool calling.
   screenshot_link:
     - screenshot-1.png
   thumbnail: screenshot-1.png
   tips:
     before_install:
       en_US: |
-        Requires a ZimaOS host with NVIDIA drivers (same as Ollama Nvidia GPU).
+        Works on ZimaOS / CasaOS with NVIDIA (CUDA 12 + Vulkan fallback),
+        AMD/Intel (Vulkan via `/dev/dri`), or CPU.
 
-        After install, open port **8788** for the UI and `/v1` API.
+        After install, open port **8788** for the Strata UI and `/v1` API.
   website: https://github.com/carpathians/store
   repo: https://github.com/carpathians/llm-proxy
   support: https://github.com/carpathians/store/issues
