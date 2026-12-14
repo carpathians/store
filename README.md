@@ -36,6 +36,8 @@ Install **SplitMiner**, then set **Maximum virtual miners** on the add-on Config
 
 Install **Portmap**, open its Configuration tab, set `ports` (default `"3333"`), and paste your portmap.io OpenVPN profile under `ovpn: |`. The profile is not included.
 
+Install **Zorven**, open its Configuration tab, set `ports` (default `"3333"`), and set `token` to your `zrv_live_...` client token from `panel.zorven.app`.
+
 ## Apps
 
 | App | Folder | Image | UI port |
@@ -43,6 +45,7 @@ Install **Portmap**, open its Configuration tab, set `ports` (default `"3333"`),
 | LLM Proxy | `Apps/LLM-Proxy` | `ghcr.io/carpathians/llm-proxy:0.9.30` | 8788 |
 | SplitMiner | `Apps/SplitMiner` | `ghcr.io/carpathians/miner-spliter:1.4.14` | 8755 |
 | Portmap | `Apps/Portmap` | `ghcr.io/carpathians/portmap-openvpn:0.1.1` | — |
+| Zorven | `Apps/Zorven` | `ghcr.io/carpathians/zorven-client:0.1.0` | — |
 
 App identity is the reverse-domain `x-casaos.id` (`com.carpathians.*`). Persistent data lives under `/DATA/AppData/$AppID/data`.
 
@@ -58,6 +61,8 @@ splitminer/
   config.yaml
 portmap/
   config.yaml
+zorven/
+  config.yaml
 Apps/LLM-Proxy/
   docker-compose.yml
   icon.svg
@@ -69,6 +74,9 @@ Apps/SplitMiner/
   icon.png
   screenshot-1.png
 Apps/Portmap/
+  docker-compose.yml
+  icon.svg
+Apps/Zorven/
   docker-compose.yml
   icon.svg
 ```
@@ -84,3 +92,4 @@ The CUDA 12 Maxwell `llama-server` tarball is a GitHub Release on this public re
 - **LLM Proxy GPU:** NVIDIA via the same ZimaOS `deploy` reservation as Ollama (Nvidia GPU) (`driver: nvidia`, `count: -1`).
 - **SplitMiner:** host ports 3333 and 4028–4043 must be free. Point ASICs at `stratum+tcp://YOUR_HOST_IP:3333`. Up to 16 virtual miners, one CG-API port each.
 - **Portmap:** OpenVPN client on the host network. Only the ports in `PORTS` (default `3333`) can be reached through the tunnel. CasaOS and ZimaOS need a `.ovpn` file in the app data folder. Home Assistant takes the profile on the Configuration tab. The profile is not in this store. `/dev/net/tun` must exist on the host.
+- **Zorven:** Tunnel client for `zorven.app` on the host network (no `/dev/net/tun` needed). Runs in tunnel-only safe mode as an unprivileged user with an `iptables`/`ip6tables` firewall restricting access strictly to localhost `PORTS` (default `3333`). Pass your `zrv_live_...` token via `TOKEN`, `/data/token`, or Home Assistant's Configuration tab.

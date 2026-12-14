@@ -1,0 +1,21 @@
+name: "Zorven"
+version: "0.1.0"
+slug: "zorven"
+description: "Secure tunnel client for zorven.app with a localhost PORTS firewall. Paste your client token on the Configuration tab."
+url: "https://github.com/carpathians/store"
+image: "ghcr.io/carpathians/zorven-client"
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+init: false
+host_network: true
+privileged:
+  - NET_ADMIN
+options:
+  token: ""
+  ports: "3333"
+schema: false
+panel_icon: "mdi:tunnel"
+panel_title: "Zorven"

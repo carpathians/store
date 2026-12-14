@@ -1,0 +1,75 @@
+name: zorven
+services:
+  zorven:
+    image: ghcr.io/carpathians/zorven-client:0.1.0
+    container_name: zorven
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TOKEN: ""
+      PORTS: "3333"
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+    x-casaos:
+      envs:
+        - container: TOKEN
+          description:
+            en_US: Your Zorven client token (zrv_live_...) from panel.zorven.app. Leave blank if you place the token in /data/token instead.
+        - container: PORTS
+          description:
+            en_US: Localhost ports the tunnel client may reach, comma-separated. All other local ports and LAN addresses are blocked. Default is 3333.
+      volumes:
+        - container: /data
+          description:
+            en_US: Optional folder for a plain-text "token" file if you prefer not to store TOKEN in environment variables.
+
+x-casaos:
+  id: carpathians.zorven
+  main: zorven
+  icon: https://cdn.jsdelivr.net/gh/carpathians/store@main/Apps/Zorven/icon.svg
+  title:
+    en_US: Zorven
+  tagline:
+    en_US: Secure tunnel client for zorven.app
+  description:
+    en_US: |
+      Connects this machine to zorven.app over a single outbound TLS connection
+      so a public TCP or HTTP tunnel can reach a local service without opening
+      router ports or exposing your home IP.
+
+      Host networking is required. Runs in port-tunnel-only safe mode (no remote
+      terminal or screen sharing) as an unprivileged user with an iptables and
+      ip6tables firewall restricting access strictly to the localhost ports
+      listed in PORTS (default 3333). No /dev/net/tun device is needed.
+  author: Carpathians
+  developer: Carpathians
+  category: Networking
+  architectures:
+    - amd64
+    - arm64
+  version: "0.1.0"
+  update_at: "2026-12-14"
+  release_notes:
+    en_US: |
+      0.1.0 — Initial release.
+
+      Bundles Zorven 0.4.7 in tunnel-only safe mode with a per-UID iptables and
+      ip6tables firewall allowing only PORTS on localhost (default 3333).
+  tips:
+    before_install:
+      en_US: |
+        Create a client on panel.zorven.app first and copy its zrv_live_... token.
+
+        Paste that token into TOKEN (or save it as a "token" file in the app data
+        folder). PORTS defaults to 3333 — add more comma-separated ports only if
+        other local services should be reachable through the tunnel. After the
+        client connects, add a Raw TCP (reserved-port) tunnel in panel.zorven.app
+        pointing to tcp://localhost:3333.
+  website: https://zorven.app
+  repo: https://github.com/carpathians/zorven-client
+  support: https://github.com/carpathians/store/issues
+  docs: https://github.com/carpathians/zorven-client
