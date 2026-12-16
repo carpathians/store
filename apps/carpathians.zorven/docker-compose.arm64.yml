@@ -1,0 +1,27 @@
+name: zorven
+services:
+  zorven:
+    image: ghcr.io/carpathians/zorven-client:0.2.0@sha256:3e3c99a253fe4b55dc10a255e6208d33d7ffe0edcf4d8ad753b989b8d83036c0
+    container_name: zorven
+    hostname: zorven
+    init: true
+    restart: unless-stopped
+    network_mode: bridge
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      TOKEN: ""
+      PORTS: "3333"
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /data
+x-casaos:
+  id: carpathians.zorven
+  main: zorven
+  icon: https://carpathians.github.io/store/apps/carpathians.zorven/assets/icon.svg
+  title:
+    en_US: Zorven
+  version: "0.2.0"

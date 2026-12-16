@@ -1,0 +1,32 @@
+{
+  "tagline": "Privacy-hardened tunnel client for zorven.app",
+  "description": "Connects this machine to zorven.app over a single outbound TLS connection\nso a public TCP or HTTP tunnel can reach a local service without opening\nrouter ports, exposing your home IP, or leaking host details.\n\nRuns on an isolated bridge network (not host networking) with its own\nhostname (\"zorven\") so your NAS hostname and LAN/VPN interfaces are never\nexposed. The zorven binary executes inside a stripped chroot + seccomp\njail with no /proc, /sys, or shell so host CPU, RAM, and disk metrics are\nhidden, while an in-container iptables/ip6tables firewall restricts access\nstrictly to the ports listed in PORTS (default 3333). No /dev/net/tun\ndevice is needed.\n",
+  "author": "Carpathians",
+  "developer": "Carpathians",
+  "category": "Networking",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-14",
+  "tips": {
+    "before_install": "Create a client on panel.zorven.app first and copy its zrv_live_... token.\n\nPaste that token into TOKEN (or save it as a \"token\" file in the app data\nfolder). PORTS defaults to 3333 — add more comma-separated ports only if\nother local services should be reachable through the tunnel. After the\nclient connects, add a Raw TCP (reserved-port) tunnel in panel.zorven.app\npointing to tcp://localhost:3333.\n"
+  },
+  "website": "https://zorven.app",
+  "repo": "https://github.com/carpathians/zorven-client",
+  "support": "https://github.com/carpathians/store/issues",
+  "docs": "https://github.com/carpathians/zorven-client",
+  "title": "Zorven",
+  "release_note": "0.2.0 — Privacy & isolation hardening.\n\n- Switched from host networking to isolated bridge networking with\n  hostname \"zorven\" (hides NAS hostname and all host/LAN/VPN IPs, and\n  never modifies host iptables).\n- Added minimal chroot + seccomp jail (no /proc, /sys, or shell) so host\n  CPU, RAM, disk usage, and shells are no longer reported to zorven.app.\n- Built-in unprivileged local forwarder maps localhost:<PORTS> to the\n  host gateway so existing tcp://localhost:3333 tunnels keep working.\n",
+  "base_url": "https://carpathians.github.io/store",
+  "id": "carpathians.zorven",
+  "version": "0.2.0",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 14476269,
+    "arm64": 14183836
+  }
+}

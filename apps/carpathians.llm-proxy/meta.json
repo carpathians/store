@@ -1,0 +1,36 @@
+{
+  "tagline": "Strata UI + universal Vulkan/CUDA llama.cpp & OpenAI /v1 API",
+  "description": "Rebuilt on the Strata web app supervising llama.cpp directly — download\nGGUF models (or auto-discover existing files in `/data/models`), tune\ncontext and backend settings, chat in the browser, monitor live GPU/KV\ntelemetry, and call OpenAI/Anthropic-compatible `/v1` APIs from OpenCode,\nClaude Code, curl, and other clients.\n\nGPU support: Universal Vulkan + FP16 enabled by default across NVIDIA,\nAMD, and Intel GPUs. Automatic CUDA -> Vulkan -> CPU fallback on NVIDIA\n(CUDA 12 `50-virtual` for Maxwell/Quadro K2200 through Blackwell), plus\nautomatic Legacy GPU mode for 4 GB VRAM cards.\n\nPoint clients at `http://YOUR_HOST_IP:8788/v1`.\n",
+  "author": "Carpathians",
+  "developer": "Carpathians",
+  "category": "AI",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-14",
+  "screenshot_link": [
+    "/apps/carpathians.llm-proxy/assets/screenshot-1.webp"
+  ],
+  "thumbnail": "/apps/carpathians.llm-proxy/assets/screenshot-1.webp",
+  "tips": {
+    "before_install": "Works on ZimaOS / CasaOS with NVIDIA (CUDA 12 + Vulkan fallback),\nAMD/Intel (Vulkan via `/dev/dri`), or CPU.\n\nAfter install, open port **8788** for the Strata UI and `/v1` API.\n"
+  },
+  "website": "https://github.com/carpathians/store",
+  "repo": "https://github.com/carpathians/llm-proxy",
+  "support": "https://github.com/carpathians/store/issues",
+  "docs": "https://github.com/carpathians/llm-proxy",
+  "title": "LLM Proxy",
+  "release_note": "1.0.0 — Rebuilt on Strata v0.2.31 + universal Vulkan/CUDA FP16 + Legacy K2200 mode\n\n- Full Strata web UI (Chat, Models, Tuning, Monitor, Serving) supervising llama-server.\n- Universal Vulkan + FP16 KV cache & Flash Attention enabled by default.\n- Automatic CUDA -> Vulkan -> CPU fallback with vendor Vulkan ICD isolation.\n- Automatic Legacy GPU mode for 4 GB / Maxwell sm_50 cards (Quadro K2200).\n- Auto-discovers all existing GGUF models in /data/models and preserves full /v1 tool calling.\n",
+  "base_url": "https://carpathians.github.io/store",
+  "id": "carpathians.llm-proxy",
+  "version": "1.0.0",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 2147483648,
+  "min_image_size": {
+    "amd64": 185987642,
+    "arm64": 180820741
+  }
+}

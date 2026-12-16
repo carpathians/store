@@ -1,0 +1,4 @@
+ghcr.io/carpathians/llm-proxy:1.0.0 sha256:90b15651a6b76f6284cbafab8c6352071423763ecc4dbbf9860b20d6614f20fb
+ghcr.io/carpathians/miner-spliter:1.4.19 sha256:b3eabea68d39c6e70d2454c3db557dd86bcc77b5c97c558d9d44280d817ee500
+ghcr.io/carpathians/portmap-openvpn:0.1.1 sha256:7f5c700272a59309e26b00709713688788e5230c8d0760ffaadfe88d9b74038d
+ghcr.io/carpathians/zorven-client:0.2.0 sha256:b16b88f1326107b0a24d75b775424ef82fa75c6c9a2c33298a11863a8d03809f
