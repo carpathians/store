@@ -43,7 +43,7 @@ Install **Zorven**, open its Configuration tab, set `ports` (default `"3333"`), 
 | App | Folder | Image | UI port |
 | --- | --- | --- | --- |
 | LLM Proxy | `Apps/LLM-Proxy` | `ghcr.io/carpathians/llm-proxy:0.9.30` | 8788 |
-| SplitMiner | `Apps/SplitMiner` | `ghcr.io/carpathians/miner-spliter:1.4.14` | 8755 |
+| SplitMiner | `Apps/SplitMiner` | `ghcr.io/carpathians/miner-spliter:1.4.19` | 8755 |
 | Portmap | `Apps/Portmap` | `ghcr.io/carpathians/portmap-openvpn:0.1.1` | — |
 | Zorven | `Apps/Zorven` | `ghcr.io/carpathians/zorven-client:0.2.0` | — |
 

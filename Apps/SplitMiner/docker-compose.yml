@@ -1,7 +1,7 @@
 name: miner-spliter
 services:
   miner-spliter:
-    image: ghcr.io/carpathians/miner-spliter:1.4.14
+    image: ghcr.io/carpathians/miner-spliter:1.4.19
     container_name: miner-spliter
     init: true
     restart: unless-stopped
@@ -176,16 +176,16 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "1.4.14"
-  update_at: "2026-12-11"
+  version: "1.4.19"
+  update_at: "2026-12-16"
   release_notes:
     en_US: |
-      1.4.14
+      1.4.19
 
-      - Feeders page with the hashrate flow and a chart for each ASIC
-      - History keeps farm and virtual-miner statistics; Delete all wipes them
-      - Pools above the max difficulty are mined at the cap
-      - A rented rig uses its rental-period average for reach
+      - Miner cards show the rental hashrate with its percent, Reach as 30m/1h/6h, and MRR HR as 5m/15m/30m
+      - A share that was not proved is not counted as lost hashrate
+      - An oversized miner rests once a hard-pool rental is already at its advertised target
+      - Found blocks and best shares are recorded; a rented rig does not open the block popup
   screenshot_link:
     - screenshot-1.png
   thumbnail: screenshot-1.png
